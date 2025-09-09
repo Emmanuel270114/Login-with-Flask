@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portada SAE</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #800000;
+            color: #fff;
+            padding: 1.2rem 0;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-img {
+            height: 60px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .header-img.left {
+            left: 2rem;
+        }
+        .header-img.right {
+            right: 2rem;
+        }
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+        .sae-logo {
+            background: #800000;
+            color: #fff;
+            border-radius: 1.5rem;
+            padding: 3rem 5rem;
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .sae-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 32px rgba(128,0,0,0.18);
+        }
+        .footer {
+            background: #800000;
+            color: #fff;
+            text-align: center;
+            padding: 0.7rem 0;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="/static/img/mexico.png" alt="Escudo de México" class="header-img left">
+        Instituto Politécnico Nacional
+        <img src="/static/img/ipn.png" alt="Escudo IPN" class="header-img right">
+    </div>
+    <div class="main">
+        <div class="sae-logo" onclick="window.location.href='/login'">
+            SAE
+        </div>
+    </div>
+    <div class="footer">
+        &copy; 2025 Sistema de Administración Escolar (SAE) - IPN
+    </div>
+</body>
+</html>

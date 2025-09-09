@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/panel.css') }}">
 </head>
 <body>
+    <div class="barra-superior"></div>
     <div class="panel-container">
         <h1>Panel de Administrador</h1>
         <h2>Unidad Académica: {{ unidad.nombre }} ({{ unidad.sigla }})</h2>
@@ -23,5 +24,6 @@
         </ul>
     <a href="{{ url_for('auth.logout') }}" class="logout-btn">Cerrar sesión</a>
     </div>
+    <div class="barra-inferior"></div>
 </body>
 </html>

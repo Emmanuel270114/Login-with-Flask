@@ -2,11 +2,11 @@
     background: #fff;
     padding: 2rem 2.5rem;
     border-radius: 15px;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
-    min-width: 340px;
+    box-shadow: 0 8px 32px 0 #800000;
+    min-width: 320px;
+    max-width: 350px;
+    margin: 4rem auto 0 auto;
     animation: fadeIn 1s;
-    margin: 3rem auto;
-    max-width: 400px;
 }
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-30px); }
@@ -14,7 +14,7 @@
 }
 h1 {
     text-align: center;
-    color: #43cea2;
+    color: #800000;
     margin-bottom: 1.5rem;
 }
 form {
@@ -23,7 +23,7 @@ form {
 }
 label {
     margin-bottom: 1rem;
-    color: #43cea2;
+    color: #800000;
     font-weight: 500;
 }
 input[type="text"], input[type="email"] {
@@ -35,11 +35,11 @@ input[type="text"], input[type="email"] {
     transition: border-color 0.3s;
 }
 input[type="text"]:focus, input[type="email"]:focus {
-    border-color: #43cea2;
+    border-color: #800000;
     outline: none;
 }
 input[type="submit"] {
-    background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+    background: #800000;
     color: #fff;
     border: none;
     border-radius: 5px;
@@ -51,5 +51,6 @@ input[type="submit"] {
     transition: background 0.3s;
 }
 input[type="submit"]:hover {
-    background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+    background: #a00000;
+    color: #ffffff;
 }

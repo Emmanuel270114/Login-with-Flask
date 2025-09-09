@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/alta_usuario.css') }}">
 </head>
 <body>
+    <div class="barra-superior"></div>
     <div class="alta-container">
         <h1>Cat. Alta de Usuario</h1>
         <div class="messages">
@@ -20,17 +21,25 @@
         {% endwith %}
         </div>
             <form method="POST">
+                <label>Nombre(s):
+                    <input type="text" name="nombre" id="nombre" placeholder="Nombre(s)" required autocomplete="off" value="{{ form_data.nombre if form_data is defined else '' }}">
+                </label>
+                <label>Apellido paterno:
+                    <input type="text" name="apellido_paterno" id="apellido_paterno" placeholder="Apellido paterno" required autocomplete="off" value="{{ form_data.apellido_paterno if form_data is defined else '' }}">
+                </label>
+                <label>Apellido materno:
+                    <input type="text" name="apellido_materno" id="apellido_materno" placeholder="Apellido materno" required autocomplete="off" value="{{ form_data.apellido_materno if form_data is defined else '' }}">
+                </label>
                 <label>Unidad Académica:
-                    <input list="unidades" name="unidad" placeholder="Escribe nombre o sigla" required autocomplete="off">
+                    <input list="unidades" name="unidad" placeholder="Escribe nombre o sigla" required autocomplete="off" value="{{ form_data.unidad if form_data is defined else '' }}">
                     <datalist id="unidades">
                         {% for unidad in unidades %}
-                        <!--<option value="{{ unidad.sigla }}">{{ unidad.nombre }} ({{ unidad.sigla }})</option>-->
                         <option value="{{ unidad.nombre }}">({{ unidad.sigla }})</option>
                         {% endfor %}
                     </datalist>
                 </label>
                 <label>Rol:
-                    <input list="roles" name="rol" placeholder="Escribe o selecciona un rol" required autocomplete="off">
+                    <input list="roles" name="rol" placeholder="Escribe o selecciona un rol" required autocomplete="off" value="{{ form_data.rol if form_data is defined else '' }}">
                     <datalist id="roles">
                         {% for rol in roles %}
                             <option value="{{ rol }}">{{ rol }}</option>
@@ -38,16 +47,47 @@
                     </datalist>
                 </label>
             <label>Usuario:
-                <input type="text" name="usuario" placeholder="Nombre de usuario" required>
+                <input type="text" name="usuario" id="usuario" placeholder="Nombre de usuario" required value="{{ form_data.usuario if form_data is defined else '' }}" {% if error_usuario %}style="border:2px solid #e74c3c;"{% endif %}>
+                {% if error_usuario %}<span style="color:#e74c3c; font-size:0.9em;">El usuario ya está registrado</span>{% endif %}
             </label>
             <label>Contraseña:
-                <input type="password" name="contrasena" placeholder="Contraseña" required>
+                <input type="password" name="contrasena" placeholder="Contraseña" required value="{{ form_data.contrasena if form_data is defined else '' }}">
             </label>
             <label>Email:
-                <input type="email" name="email" placeholder="ejemplo@dominio.com" required>
+                <input type="email" name="email" placeholder="ejemplo@dominio.com" required value="{{ form_data.email if form_data is defined else '' }}">
             </label>
             <input type="submit" value="Registrar Usuario">
         </form>
+        <script>
+        // Sugerencia automática de nombre de usuario
+        function sugerirUsuario() {
+            const nombre = document.getElementById('nombre').value.trim().toLowerCase();
+            const paterno = document.getElementById('apellido_paterno').value.trim().toLowerCase();
+            const materno = document.getElementById('apellido_materno').value.trim().toLowerCase();
+        }
+            // Sugerencia automática de nombre de usuario mejorada
+            function sugerirUsuario() {
+                const nombre = document.getElementById('nombre').value.trim().toLowerCase();
+                let paterno = document.getElementById('apellido_paterno').value.trim().toLowerCase();
+                let materno = document.getElementById('apellido_materno').value.trim().toLowerCase();
+                paterno = paterno.replace(/\s+/g, ''); // Elimina espacios del apellido paterno
+                materno = materno.replace(/\s+/g, '');
+                let sugerido = '';
+                if (nombre && paterno) {
+                    sugerido = nombre.charAt(0) + paterno;
+                } else if (nombre && materno) {
+                    sugerido = nombre.charAt(0) + materno;
+                }
+                // Forma alternativa (comentada): nombre completo + punto + apellido paterno (sin espacios)
+                // if (nombre && paterno) {
+                //     sugerido = nombre.split(' ')[0] + '.' + paterno;
+                // }
+                document.getElementById('usuario').value = sugerido;
+            }
+        document.getElementById('nombre').addEventListener('input', sugerirUsuario);
+        document.getElementById('apellido_paterno').addEventListener('input', sugerirUsuario);
+        document.getElementById('apellido_materno').addEventListener('input', sugerirUsuario);
+        </script>
     <form action="{{ url_for('auth.login') }}" method="get" style="margin-top:1rem;">
             <button type="submit" style="background:#43cea2;color:#fff;border:none;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;">Regresar al Login</button>
         </form>
@@ -63,5 +103,6 @@
             </div>
         {% endif %}
     </div>
+    <div class="barra-inferior"></div>
 </body>
 </html>

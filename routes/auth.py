@@ -11,7 +11,7 @@ from models import CatAltaUsuario, CatUnidadAcademica, CatRol
 
 bp = Blueprint('auth', __name__)
 
-@bp.route('/')
+@bp.route('/panel')
 @login_required
 def index():
     session = SessionLocal()
@@ -38,26 +38,23 @@ def login():
     if request.method == 'POST':
         username_or_email = request.form['username']
         password = request.form['password']
-        from app import get_db_connection
-        conn = None
+        session = SessionLocal()
         try:
-            conn = get_db_connection()
-            cursor = conn.cursor()
-            cursor.execute("SELECT Id_Usuario, Usuario, Contraseña, Id_Estatus FROM [Base_pruebas].[dbo].[Cat_Alta_Usuario] WHERE Usuario = ? OR Email = ?", (username_or_email, username_or_email))
-            user_data = cursor.fetchone()
+            user = session.query(CatAltaUsuario).filter(
+                ((CatAltaUsuario.Usuario == username_or_email) | (CatAltaUsuario.Email == username_or_email))
+            ).first()
         except Exception as e:
             flash('Ocurrió un error al consultar la base de datos. Intenta nuevamente.')
             return render_template('login.html')
         finally:
-            if conn:
-                conn.close()
-        if user_data:
-            if user_data[3] == 3:
+            session.close()
+        if user:
+            if user.Id_Estatus == 3:
                 flash('El usuario fue eliminado. Debe registrarse nuevamente.')
                 return render_template('login.html')
-            if user_data[2] == password:
-                user = User(user_data[0], user_data[1])
-                login_user(user)
+            if user.Contraseña == password:
+                user_obj = User(user.Id_Usuario, user.Usuario)
+                login_user(user_obj)
                 return redirect(url_for('auth.index'))
             else:
                 flash('Contraseña Incorrecta. Intenta nuevamente.')

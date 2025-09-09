@@ -30,6 +30,7 @@
     z-index: 10;
     box-shadow: 0 4px 16px rgba(31,38,135,0.08);
     display: none;
+        background: linear-gradient(135deg, #ffd200 0%, #800000 100%);
 }
 .autocomplete-item {
     padding: 0.5rem 1rem;
@@ -40,21 +41,41 @@
     background: #ffe9b3;
 }
 body {
-    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    background: #fff;
     font-family: 'Segoe UI', Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.barra-superior {
+    width: 100%;
+    height: 48px;
+    background: #800000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+.barra-inferior {
+    width: 100%;
+    height: 36px;
+    background: #800000;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
 }
 .alta-container {
     background: #fff;
-    padding: 2rem 2.5rem;
-    border-radius: 15px;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
-    min-width: 340px;
+    color: #800000;
+    box-shadow: 0 8px 32px 0 rgba(128, 0, 0, 0.2);
+    min-width: 420px;
     animation: fadeIn 1s;
+    margin: 80px auto 60px auto;
+    border-radius: 15px;
+    padding: 2rem 3.5rem;
+    max-width: 700px;
 }
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-30px); }
@@ -62,7 +83,7 @@ body {
 }
 h1 {
     text-align: center;
-    color: #f7971e;
+    color: #800000;
     margin-bottom: 1.5rem;
 }
 .messages {
@@ -106,8 +127,8 @@ input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focu
     border-color: #f7971e;
     outline: none;
 }
-input[type="submit"] {
-    background: linear-gradient(90deg, #f7971e 0%, #ffd200 100%);
+input[type="submit"], button[type="submit"] {
+    background: #800000;
     color: #fff;
     border: none;
     border-radius: 5px;
@@ -118,6 +139,7 @@ input[type="submit"] {
     margin-top: 0.5rem;
     transition: background 0.3s;
 }
-input[type="submit"]:hover {
-    background: linear-gradient(90deg, #ffd200 0%, #f7971e 100%);
+input[type="submit"]:hover, button[type="submit"]:hover {
+    background: #a00000;
+    color: #ffffff;
 }
